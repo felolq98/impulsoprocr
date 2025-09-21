@@ -6,6 +6,34 @@ import PricingSection from './components/PricingSection.jsx'
 import FAQAccordion from './components/FAQAccordion.jsx'
 import ContactSection from './components/ContactSection.jsx'
 
+// Social Links Constants
+const SOCIAL_LINKS = {
+  instagram: 'https://www.instagram.com/impulso.pro.cr',
+  tiktok: 'https://www.tiktok.com/@impulsoprocr',
+  facebook: 'https://www.facebook.com/people/Impulso-Pro-Cr/61563429843679/'
+}
+
+// Social Icons Components
+const InstagramIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6">
+    <rect x="3" y="3" width="18" height="18" rx="5" />
+    <circle cx="12" cy="12" r="3.5" />
+    <circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none" />
+  </svg>
+)
+
+const TikTokIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor">
+    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+  </svg>
+)
+
+const FacebookIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor">
+    <path d="M13.5 8H15V5h-1.5C11.6 5 11 6.6 11 8.4V10H9v3h2v6h3v-6h2.1l.4-3H14v-1.4c0-.9.3-1.6 1.5-1.6z"/>
+  </svg>
+)
+
 function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
@@ -40,6 +68,40 @@ function App() {
               </a>
               <a href="#contacto" className="text-neutral-700 hover:text-red-600 transition-colors font-medium">
                 Contacto
+              </a>
+            </div>
+
+            {/* Social Links */}
+            <div className="hidden md:flex items-center gap-3">
+              <a
+                href={SOCIAL_LINKS.instagram}
+                aria-label="Abrir Instagram en nueva pestaña"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Instagram"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200 text-neutral-600 hover:bg-neutral-100 hover:text-red-600 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
+              >
+                <InstagramIcon />
+              </a>
+              <a
+                href={SOCIAL_LINKS.tiktok}
+                aria-label="Abrir TikTok en nueva pestaña"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="TikTok"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200 text-neutral-600 hover:bg-neutral-100 hover:text-red-600 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
+              >
+                <TikTokIcon />
+              </a>
+              <a
+                href={SOCIAL_LINKS.facebook}
+                aria-label="Abrir Facebook en nueva pestaña"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Facebook"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200 text-neutral-600 hover:bg-neutral-100 hover:text-red-600 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
+              >
+                <FacebookIcon />
               </a>
             </div>
 
@@ -132,6 +194,39 @@ function App() {
               </a>
               <a href="#" className="text-sm text-neutral-500 hover:text-red-600 transition-colors">
                 Términos de Servicio
+              </a>
+            </div>
+            <div className="mt-4 flex items-center gap-4 justify-center">
+              <span className="text-sm text-neutral-500">Síguenos:</span>
+              <a
+                href={SOCIAL_LINKS.instagram}
+                aria-label="Abrir Instagram en nueva pestaña"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Instagram"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-neutral-200 text-neutral-500 hover:text-red-600 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-600"
+              >
+                <InstagramIcon />
+              </a>
+              <a
+                href={SOCIAL_LINKS.tiktok}
+                aria-label="Abrir TikTok en nueva pestaña"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="TikTok"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-neutral-200 text-neutral-500 hover:text-red-600 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-600"
+              >
+                <TikTokIcon />
+              </a>
+              <a
+                href={SOCIAL_LINKS.facebook}
+                aria-label="Abrir Facebook en nueva pestaña"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Facebook"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-neutral-200 text-neutral-500 hover:text-red-600 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-600"
+              >
+                <FacebookIcon />
               </a>
             </div>
           </div>

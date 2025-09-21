@@ -116,6 +116,50 @@ export default function ContactSection() {
           <p className="mt-3 text-xs text-neutral-500">
             Tus datos estarán protegidos. Consulta nuestra <a href="#" className="underline hover:text-neutral-700">Política de Privacidad</a>.
           </p>
+          
+          <div className="mt-6">
+            <h3 className="text-sm font-semibold text-neutral-700">Síguenos</h3>
+            <div className="mt-3 flex items-center gap-3">
+              <a
+                href="https://www.instagram.com/impulso.pro.cr"
+                aria-label="Abrir Instagram en nueva pestaña"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Instagram"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200 text-neutral-500 hover:text-red-600 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-600"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="3.5" />
+                  <circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none" />
+                </svg>
+              </a>
+              <a
+                href="https://www.tiktok.com/@impulsoprocr"
+                aria-label="Abrir TikTok en nueva pestaña"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="TikTok"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200 text-neutral-500 hover:text-red-600 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-600"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor">
+                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                </svg>
+              </a>
+              <a
+                href="https://www.facebook.com/people/Impulso-Pro-Cr/61563429843679/"
+                aria-label="Abrir Facebook en nueva pestaña"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Facebook"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200 text-neutral-500 hover:text-red-600 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-600"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor">
+                  <path d="M13.5 8H15V5h-1.5C11.6 5 11 6.6 11 8.4V10H9v3h2v6h3v-6h2.1l.4-3H14v-1.4c0-.9.3-1.6 1.5-1.6z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
