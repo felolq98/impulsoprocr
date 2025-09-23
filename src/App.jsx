@@ -2,9 +2,10 @@ import { useState } from 'react'
 import HeroSection from './components/HeroSection.jsx'
 import ServicesSection from './components/ServicesSection.jsx'
 import TestimonialsSection from './components/TestimonialsSection.jsx'
-import PricingSection from './components/PricingSection.jsx'
+import ScheduleSection from './components/ScheduleSection.jsx'
 import FAQAccordion from './components/FAQAccordion.jsx'
-import ContactSection from './components/ContactSection.jsx'
+
+import CalendlyModal from './components/CalendlyModal.jsx'
 
 // Social Links Constants
 const SOCIAL_LINKS = {
@@ -36,6 +37,14 @@ const FacebookIcon = () => (
 
 function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [isCalendlyOpen, setCalendlyOpen] = useState(false)
+  const [calendlyUTM, setCalendlyUTM] = useState("")
+  
+  const openCalendly = (utm = "") => { 
+    setCalendlyUTM(utm)
+    setCalendlyOpen(true) 
+  }
+  const closeCalendly = () => setCalendlyOpen(false)
 
   return (
     <div className="min-h-screen bg-neutral-50">
@@ -54,7 +63,7 @@ function App() {
 
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center space-x-8">
-              <a href="#" className="text-neutral-700 hover:text-red-600 transition-colors font-medium">
+              <a href="#inicio" className="text-neutral-700 hover:text-red-600 transition-colors font-medium">
                 Inicio
               </a>
               <a href="#servicios" className="text-neutral-700 hover:text-red-600 transition-colors font-medium">
@@ -63,12 +72,13 @@ function App() {
               <a href="#testimonios" className="text-neutral-700 hover:text-red-600 transition-colors font-medium">
                 Testimonios
               </a>
-              <a href="#precios" className="text-neutral-700 hover:text-red-600 transition-colors font-medium">
-                Precios
-              </a>
-              <a href="#contacto" className="text-neutral-700 hover:text-red-600 transition-colors font-medium">
-                Contacto
-              </a>
+              <button
+                type="button"
+                onClick={() => openCalendly("top-cta-nav")}
+                className="text-neutral-700 hover:text-red-600 transition-colors font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2 rounded"
+              >
+                Agenda gratis
+              </button>
             </div>
 
             {/* Social Links */}
@@ -125,7 +135,7 @@ function App() {
           {isMenuOpen && (
             <div className="md:hidden mt-4 pb-4 border-t border-neutral-200">
               <div className="flex flex-col space-y-3 pt-4">
-                <a href="#" className="text-neutral-700 hover:text-red-600 transition-colors font-medium">
+                <a href="#inicio" className="text-neutral-700 hover:text-red-600 transition-colors font-medium">
                   Inicio
                 </a>
                 <a href="#servicios" className="text-neutral-700 hover:text-red-600 transition-colors font-medium">
@@ -134,12 +144,13 @@ function App() {
                 <a href="#testimonios" className="text-neutral-700 hover:text-red-600 transition-colors font-medium">
                   Testimonios
                 </a>
-                <a href="#precios" className="text-neutral-700 hover:text-red-600 transition-colors font-medium">
-                  Precios
-                </a>
-                <a href="#contacto" className="text-neutral-700 hover:text-red-600 transition-colors font-medium">
-                  Contacto
-                </a>
+                <button
+                  type="button"
+                  onClick={() => openCalendly("mobile-nav")}
+                  className="text-neutral-700 hover:text-red-600 transition-colors font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2 rounded text-left"
+                >
+                  Agenda gratis
+                </button>
               </div>
             </div>
           )}
@@ -148,90 +159,85 @@ function App() {
 
       {/* Main Content */}
       <main className="space-y-24">
-        <HeroSection />
+        <section id="inicio">
+          <HeroSection openCalendly={openCalendly} />
+        </section>
         <section id="servicios" className="scroll-mt-24">
-          <ServicesSection />
+          <ServicesSection openCalendly={openCalendly} />
         </section>
         <TestimonialsSection />
-        <section id="precios" className="scroll-mt-24">
-          <PricingSection />
+        <section id="agenda" className="scroll-mt-24">
+          <ScheduleSection openCalendly={openCalendly} />
         </section>
         <FAQAccordion />
-        <section id="contacto" className="scroll-mt-24">
-          <ContactSection />
-        </section>
+
       </main>
 
-      {/* Sticky CTA Bar */}
+      {/* Sticky CTA Bar - Mobile only, hidden when modal is open */}
       <div 
-        className="fixed bottom-4 inset-x-0 mx-auto max-w-md sm:max-w-2xl lg:max-w-4xl z-50 px-4"
+        className={`fixed bottom-4 inset-x-0 sm:hidden z-50 px-4 ${isCalendlyOpen ? 'hidden' : ''}`}
         role="complementary"
         aria-label="Barra de llamada a la acción"
       >
-        <div className="bg-gradient-to-r from-orange-500 via-red-500 to-amber-500 text-white rounded-2xl shadow-xl px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-center sm:text-left font-medium">
+        <div className="bg-gradient-to-r from-orange-500 via-red-500 to-amber-500 text-white rounded-2xl shadow-xl px-6 py-4 flex items-center justify-between gap-3">
+          <p className="font-medium">
             ¿Listo para impulsar tu carrera?
           </p>
-          <a
-            href="#contacto"
+          <button
+            onClick={() => openCalendly("sticky-cta-mobile")}
             className="bg-white text-red-600 hover:bg-neutral-100 rounded-xl px-5 py-2 font-semibold transition-colors duration-200 whitespace-nowrap"
+            aria-label="Agendar sesión gratuita"
           >
-            Agenda tu sesión
-          </a>
+Agenda llamada gratis
+          </button>
         </div>
       </div>
 
       {/* Footer */}
-      <footer className="bg-white border-t border-neutral-200 mt-24">
-        <div className="mx-auto max-w-7xl px-6 py-12">
-          <div className="text-center">
-            <p className="text-sm text-neutral-500">
-              © 2024 Impulso Pro CR. Todos los derechos reservados.
+      <footer className="mt-20 border-t border-neutral-200 bg-white">
+        <div className="mx-auto max-w-7xl px-6 py-10">
+          <div className="flex flex-col items-center gap-4">
+            {/* Tagline breve */}
+            <p className="text-sm text-neutral-600 text-center">
+              Impulso Pro CR — IA y herramientas digitales para acelerar tu carrera.
             </p>
-            <div className="mt-4 flex justify-center space-x-6">
-              <a href="#" className="text-sm text-neutral-500 hover:text-red-600 transition-colors">
-                Política de Privacidad
-              </a>
-              <a href="#" className="text-sm text-neutral-500 hover:text-red-600 transition-colors">
-                Términos de Servicio
-              </a>
-            </div>
-            <div className="mt-4 flex items-center gap-4 justify-center">
-              <span className="text-sm text-neutral-500">Síguenos:</span>
-              <a
-                href={SOCIAL_LINKS.instagram}
-                aria-label="Abrir Instagram en nueva pestaña"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Instagram"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-neutral-200 text-neutral-500 hover:text-red-600 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-600"
-              >
+
+            {/* Social */}
+            <div className="flex items-center gap-4">
+              <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer"
+                 className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200 text-neutral-500 hover:text-red-600 hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600" aria-label="Instagram">
                 <InstagramIcon />
               </a>
-              <a
-                href={SOCIAL_LINKS.tiktok}
-                aria-label="Abrir TikTok en nueva pestaña"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="TikTok"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-neutral-200 text-neutral-500 hover:text-red-600 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-600"
-              >
+              <a href={SOCIAL_LINKS.tiktok} target="_blank" rel="noopener noreferrer" aria-label="TikTok"
+                 className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200 text-neutral-500 hover:text-red-600 hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600">
                 <TikTokIcon />
               </a>
-              <a
-                href={SOCIAL_LINKS.facebook}
-                aria-label="Abrir Facebook en nueva pestaña"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Facebook"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-neutral-200 text-neutral-500 hover:text-red-600 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-600"
-              >
+              <a href={SOCIAL_LINKS.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook"
+                 className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200 text-neutral-500 hover:text-red-600 hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600">
                 <FacebookIcon />
               </a>
             </div>
+
+            {/* Quick links */}
+            <nav className="flex flex-wrap items-center justify-center gap-5 text-sm text-neutral-600">
+              <a href="#inicio" className="hover:text-neutral-900">Inicio</a>
+              <a href="#servicios" className="hover:text-neutral-900">Servicios</a>
+              <a href="#testimonios" className="hover:text-neutral-900">Testimonios</a>
+              <button type="button" onClick={openCalendly} className="hover:text-neutral-900 underline underline-offset-4">
+                Agenda gratis
+              </button>
+            </nav>
+
+            {/* Copyright dinámico */}
+            <p className="text-xs text-neutral-500">
+              © {new Date().getFullYear()} Impulso Pro CR. Todos los derechos reservados.
+            </p>
           </div>
         </div>
       </footer>
+
+      {/* Calendly Modal */}
+      <CalendlyModal open={isCalendlyOpen} onClose={closeCalendly} utm={calendlyUTM} />
     </div>
   )
 }

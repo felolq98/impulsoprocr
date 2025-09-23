@@ -1,4 +1,4 @@
-export default function HeroSection() {
+export default function HeroSection({ openCalendly }) {
   return (
     <section className="relative overflow-hidden px-6 py-20 sm:py-28">
       {/* Background Decoration */}
@@ -26,14 +26,15 @@ export default function HeroSection() {
 
           {/* CTAs */}
           <div className="mt-8 flex flex-col sm:flex-row gap-4">
-            <a
-              href="#contacto"
+            <button
+              onClick={() => openCalendly("top-cta-hero")}
               className="inline-flex items-center justify-center rounded-xl px-6 py-3 text-white font-semibold bg-red-600 hover:bg-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2 transition duration-200"
+              aria-label="Agendar llamada gratuita"
             >
-              Agenda tu sesión
-            </a>
+              Agenda llamada gratis
+            </button>
             <a
-              href="#"
+              href="#servicios"
               className="inline-flex items-center justify-center rounded-xl px-6 py-3 border border-neutral-300 text-neutral-800 hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500 focus-visible:ring-offset-2 transition duration-200"
             >
               Ver servicios

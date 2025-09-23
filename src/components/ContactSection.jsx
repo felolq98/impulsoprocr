@@ -38,6 +38,9 @@ export default function ContactSection() {
       <div className="max-w-3xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
+          <p className="text-sm text-neutral-500 mb-4">
+            ¿Prefieres escribirnos?
+          </p>
           <h2 className="text-3xl sm:text-4xl font-bold text-neutral-900 mb-4">
             Agenda tu sesión
           </h2>
