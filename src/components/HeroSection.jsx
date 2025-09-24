@@ -1,3 +1,6 @@
+import PropTypes from 'prop-types';
+import Star from './icons/Star';
+
 export default function HeroSection({ openCalendly }) {
   return (
     <section className="relative overflow-hidden px-6 py-20 sm:py-28">
@@ -44,11 +47,11 @@ export default function HeroSection({ openCalendly }) {
           {/* Trust Strip */}
           <div className="mt-6 flex items-center text-sm text-neutral-500">
             <div className="flex items-center space-x-1">
-              <span>⭐</span>
-              <span>⭐</span>
-              <span>⭐</span>
-              <span>⭐</span>
-              <span>⭐</span>
+              <Star className="h-4 w-4 text-amber-500" />
+              <Star className="h-4 w-4 text-amber-500" />
+              <Star className="h-4 w-4 text-amber-500" />
+              <Star className="h-4 w-4 text-amber-500" />
+              <Star className="h-4 w-4 text-amber-500" />
             </div>
             <span className="ml-3">
               +100 profesionales guiados • Enfoque práctico • Resultados medibles
@@ -79,3 +82,7 @@ export default function HeroSection({ openCalendly }) {
     </section>
   )
 }
+
+HeroSection.propTypes = {
+  openCalendly: PropTypes.func.isRequired
+};
